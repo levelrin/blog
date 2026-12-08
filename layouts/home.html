@@ -1,0 +1,40 @@
+{{ define "main" }}
+  <div class="row justify-content-center">
+    <div class="col-lg-8">
+      {{ $posts := (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+      {{ if $posts }}
+        {{ range $posts }}
+          <article class="mb-5">
+            <h2 class="mb-1">
+              <a href="{{ .RelPermalink }}" class="text-decoration-none text-body">{{ .Title }}</a>
+            </h2>
+            <div class="text-body-secondary small mb-3 d-flex flex-wrap align-items-center gap-3">
+              {{ if not .Date.IsZero }}
+                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time>
+              {{ end }}
+              <span>{{ .WordCount }} {{ if eq .WordCount 1 }}word{{ else }}words{{ end }}</span>
+              <span>{{ .ReadingTime }} {{ if eq .ReadingTime 1 }}minute{{ else }}minutes{{ end }} to read</span>
+              {{ if site.Config.Services.Disqus.Shortname }}
+                <span class="d-inline-flex align-items-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 15c4.418 0 8-3.134 8-7s-3.582-7-8-7-8 3.134-8 7c0 1.76.743 3.37 1.97 4.6-.097 1.016-.417 2.13-.771 2.966-.079.186.074.394.273.362 2.256-.37 3.597-.938 4.18-1.234A9 9 0 0 0 8 15"/>
+                  </svg>
+                  <a href="{{ .RelPermalink }}#disqus_thread" class="text-body-secondary">Comments</a>
+                </span>
+              {{ end }}
+            </div>
+            <div class="mb-2">
+              {{ .Summary }}
+            </div>
+            <a href="{{ .RelPermalink }}" class="link-body-emphasis">Continue...</a>
+          </article>
+        {{ end }}
+        {{ with site.Config.Services.Disqus.Shortname }}
+          <script id="dsq-count-scr" src="//{{ . }}.disqus.com/count.js" async></script>
+        {{ end }}
+      {{ else }}
+        <p class="text-body-secondary">No posts yet.</p>
+      {{ end }}
+    </div>
+  </div>
+{{ end }}

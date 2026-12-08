@@ -1,0 +1,9 @@
+baseURL = 'https://levelrin.com/'
+locale = 'en-us'
+summaryLength = 50
+timeZone = 'Asia/Tokyo'
+title = 'Level: Rin'
+
+[services]
+  [services.disqus]
+    shortname = 'your-disqus-shortname'
