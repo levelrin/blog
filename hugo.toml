@@ -6,4 +6,4 @@ title = 'Level: Rin'
 
 [services]
   [services.disqus]
-    shortname = 'your-disqus-shortname'
+    shortname = 'levelrin'
