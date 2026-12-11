@@ -2,7 +2,7 @@
 title = 'How to Teach Respect'
 date = 2026-12-09
 lastmod = 2026-12-09
-location = 'Tokyo'
+location = 'Tokyo, Japan'
 tags = ['teamwork']
 +++
 
