@@ -50,3 +50,7 @@ For example, if [feature.md](feature.md) requires the `Algorithm` section and th
 
 When you report your work, list the documents you updated. \
 If no document needed an update, explain why.
+
+## Update Date
+
+When you modify a blog post, update the lastmod field with the current date.
